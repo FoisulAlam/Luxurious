@@ -1,0 +1,251 @@
+{% schema %}
+{
+  "name": "Luxury Curated Collections",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section title",
+      "default": "Curated For Summer"
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Card corner radius",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "image_height_desktop",
+      "label": "Image height (desktop px)",
+      "min": 220,
+      "max": 420,
+      "step": 10,
+      "default": 300
+    },
+    {
+      "type": "range",
+      "id": "image_height_mobile",
+      "label": "Image height (mobile px)",
+      "min": 160,
+      "max": 320,
+      "step": 10,
+      "default": 210
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection card",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Override image (optional)"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Custom label (optional)"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Luxury Curated Collections",
+      "blocks": [
+        { "type": "collection" },
+        { "type": "collection" },
+        { "type": "collection" },
+        { "type": "collection" }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+<section class="lx-section">
+  <div class="lx-container">
+    {% if section.settings.title != blank %}
+      <h2 class="lx-h2 lx-reveal" style="text-align:center; margin: 0 0 22px;">
+        {{ section.settings.title }}
+      </h2>
+    {% endif %}
+
+    <div class="lx-curated lx-stagger" style="
+      --card-radius: {{ section.settings.card_radius }}px;
+      --h-d: {{ section.settings.image_height_desktop }}px;
+      --h-m: {{ section.settings.image_height_mobile }}px;
+    ">
+      <div class="lx-curated__track" role="list">
+        {% for block in section.blocks %}
+          {% assign c = block.settings.collection %}
+          {% if c != blank %}
+            {% assign card_img = block.settings.image %}
+            {% if card_img == blank %}
+              {% assign card_img = c.featured_image %}
+            {% endif %}
+
+            {% assign card_label = block.settings.label %}
+            {% if card_label == blank %}
+              {% assign card_label = c.title %}
+            {% endif %}
+
+            <a class="lx-curated__card" href="{{ c.url }}" role="listitem" {{ block.shopify_attributes }}>
+              <div class="lx-curated__media">
+                {% if card_img != blank %}
+                  <img
+                    src="{{ card_img | image_url: width: 900 }}"
+                    alt="{{ card_label | escape }}"
+                    loading="lazy"
+                  >
+                {% else %}
+                  <div class="lx-curated__placeholder"></div>
+                {% endif %}
+              </div>
+
+              <div class="lx-curated__meta">
+                <div class="lx-curated__title">{{ card_label }}</div>
+              </div>
+            </a>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <button class="lx-curated__nav lx-curated__nav--prev" type="button" aria-label="Previous">
+        ‹
+      </button>
+      <button class="lx-curated__nav lx-curated__nav--next" type="button" aria-label="Next">
+        ›
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .lx-curated {
+    position: relative;
+  }
+
+  .lx-curated__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(240px, 1fr);
+    gap: 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 6px 6px 2px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .lx-curated__track::-webkit-scrollbar { display: none; }
+
+  .lx-curated__card {
+    display: block;
+    color: var(--lx-text);
+    text-decoration: none;
+    scroll-snap-align: start;
+  }
+
+  .lx-curated__media {
+    height: var(--h-d);
+    border-radius: var(--card-radius);
+    overflow: hidden;
+    background: var(--lx-surface-2);
+    border: 1px solid var(--lx-border);
+  }
+
+  .lx-curated__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scale(1.001);
+    transition: transform 850ms var(--lx-ease), filter 850ms var(--lx-ease);
+  }
+
+  .lx-curated__card:hover .lx-curated__media img {
+    transform: scale(1.07);
+    filter: saturate(1.05);
+  }
+
+  .lx-curated__meta {
+    margin-top: 10px;
+    padding: 0 4px;
+  }
+
+  .lx-curated__title {
+    font-size: 13px;
+    font-style: italic;
+    color: rgba(26,26,26,0.78);
+  }
+
+  /* Nav buttons (desktop only) */
+  .lx-curated__nav {
+    position: absolute;
+    top: calc(var(--h-d) / 2);
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(0,0,0,0.35);
+    color: #fff;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform var(--lx-dur-1) var(--lx-ease),
+                background var(--lx-dur-2) var(--lx-ease);
+    backdrop-filter: blur(10px);
+  }
+  .lx-curated__nav:hover { transform: translateY(-50%) scale(1.05); background: rgba(0,0,0,0.45); }
+  .lx-curated__nav--prev { left: 10px; }
+  .lx-curated__nav--next { right: 10px; }
+
+  @media (min-width: 990px) {
+    .lx-curated__nav { display: inline-flex; }
+  }
+
+  @media (max-width: 989px) {
+    .lx-curated__media { height: var(--h-m); }
+  }
+</style>
+
+<script>
+  (() => {
+    const section = document.currentScript.closest('section');
+    if (!section) return;
+
+    const slider = section.querySelector('.lx-curated__track');
+    const prev = section.querySelector('.lx-curated__nav--prev');
+    const next = section.querySelector('.lx-curated__nav--next');
+    if (!slider || !prev || !next) return;
+
+    const scrollByAmount = () => {
+      const firstCard = slider.querySelector('.lx-curated__card');
+      if (!firstCard) return 320;
+      const styles = window.getComputedStyle(slider);
+      const gap = parseFloat(styles.columnGap || styles.gap || 18);
+      return firstCard.getBoundingClientRect().width + gap;
+    };
+
+    prev.addEventListener('click', () => {
+      slider.scrollBy({ left: -scrollByAmount(), behavior: 'smooth' });
+    });
+
+    next.addEventListener('click', () => {
+      slider.scrollBy({ left: scrollByAmount(), behavior: 'smooth' });
+    });
+  })();
+</script>
