@@ -1,0 +1,29 @@
+:root {
+  /* ===== COLORS ===== */
+  --lx-bg: #f5f2ee;
+  --lx-surface: #ffffff;
+  --lx-dark: #2f2f2f;
+
+  --lx-text: #1a1a1a;
+  --lx-muted: rgba(26,26,26,0.65);
+  --lx-border: rgba(26,26,26,0.12);
+
+  --lx-accent: #b58b5b;
+
+  /* ===== RADIUS ===== */
+  --lx-radius-sm: 12px;
+  --lx-radius-md: 18px;
+  --lx-radius-lg: 24px;
+
+  /* ===== LAYOUT ===== */
+  --lx-container: 1380px;
+  --lx-section-y: clamp(70px, 8vw, 120px);
+  --lx-gutter: clamp(16px, 4vw, 48px);
+
+  /* ===== TYPE ===== */
+  --lx-h1: clamp(36px, 4vw, 64px);
+  --lx-h2: clamp(26px, 2.5vw, 40px);
+  --lx-body: 16px;
+
+  --lx-ease: cubic-bezier(.2,.8,.2,1);
+}

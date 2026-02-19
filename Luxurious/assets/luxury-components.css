@@ -1,0 +1,84 @@
+/* =============== */
+/* COMPONENTS */
+/* =============== */
+
+.lx-card {
+  background: var(--lx-surface);
+  border: 1px solid var(--lx-border);
+  border-radius: var(--lx-radius-lg);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.02);
+}
+
+/* Premium button */
+.lx-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--lx-border);
+  background: var(--lx-surface);
+  color: var(--lx-text);
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform var(--lx-dur-1) var(--lx-ease),
+              background var(--lx-dur-2) var(--lx-ease),
+              border-color var(--lx-dur-2) var(--lx-ease);
+  will-change: transform;
+}
+
+.lx-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(31,29,26,0.22);
+}
+
+.lx-btn--primary {
+  background: var(--lx-text);
+  color: #fff;
+  border-color: var(--lx-text);
+}
+
+.lx-btn--primary:hover {
+  transform: translateY(-1px);
+}
+
+/* Underline link that feels premium */
+.lx-link {
+  position: relative;
+  display: inline-block;
+  color: var(--lx-text);
+  text-decoration: none;
+  padding-bottom: 2px;
+}
+.lx-link::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0.2);
+  transform-origin: left;
+  opacity: 0.35;
+  transition: transform var(--lx-dur-2) var(--lx-ease), opacity var(--lx-dur-2) var(--lx-ease);
+}
+.lx-link:hover::after {
+  transform: scaleX(1);
+  opacity: 0.75;
+}
+
+/* Product image hover: gentle zoom */
+.lx-media {
+  overflow: hidden;
+  border-radius: var(--lx-radius-lg);
+  background: var(--lx-surface-2);
+}
+.lx-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transform: scale(1.001);
+  transition: transform 700ms var(--lx-ease);
+}
+.lx-media:hover img { transform: scale(1.06); }

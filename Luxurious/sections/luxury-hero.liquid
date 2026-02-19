@@ -1,0 +1,202 @@
+{% schema %}
+{
+  "name": "Luxury Hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero Background Image"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Small Top Text",
+      "default": "Just Launched"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Main Heading",
+      "default": "40+ NEW CUSTOM FABRICS"
+    },
+    {
+      "type": "text",
+      "id": "subtext",
+      "label": "Sub Text",
+      "default": "Any frame. In as little as 4 weeks."
+    },
+    {
+      "type": "text",
+      "id": "button_1_label",
+      "label": "Button 1 Label",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_1_link",
+      "label": "Button 1 Link"
+    },
+    {
+      "type": "text",
+      "id": "button_2_label",
+      "label": "Button 2 Label",
+      "default": "Shop Furniture"
+    },
+    {
+      "type": "url",
+      "id": "button_2_link",
+      "label": "Button 2 Link"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay Opacity",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "hero_height",
+      "label": "Hero Height (vh)",
+      "min": 60,
+      "max": 100,
+      "step": 5,
+      "default": 85
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury Hero"
+    }
+  ]
+}
+{% endschema %}
+
+<section 
+  class="lx-hero lx-reveal"
+  style="--hero-height: {{ section.settings.hero_height }}vh;"
+>
+  <div class="lx-hero__media">
+    {% if section.settings.hero_image %}
+      <img 
+        src="{{ section.settings.hero_image | image_url: width: 2000 }}" 
+        alt="Hero Image"
+        loading="lazy"
+      >
+    {% endif %}
+    <div 
+      class="lx-hero__overlay" 
+      style="--overlay-opacity: {{ section.settings.overlay_opacity }}%;"
+    ></div>
+  </div>
+
+  <div class="lx-hero__content lx-container">
+    <div class="lx-hero__inner lx-stagger">
+      {% if section.settings.kicker != blank %}
+        <div class="lx-kicker">
+          {{ section.settings.kicker }}
+        </div>
+      {% endif %}
+
+      {% if section.settings.heading != blank %}
+        <h1 class="lx-h1">
+          {{ section.settings.heading }}
+        </h1>
+      {% endif %}
+
+      {% if section.settings.subtext != blank %}
+        <p class="lx-muted">
+          {{ section.settings.subtext }}
+        </p>
+      {% endif %}
+
+      <div class="lx-hero__buttons">
+        {% if section.settings.button_1_label != blank %}
+          <a href="{{ section.settings.button_1_link }}" class="lx-btn lx-btn--primary">
+            {{ section.settings.button_1_label }}
+          </a>
+        {% endif %}
+
+        {% if section.settings.button_2_label != blank %}
+          <a href="{{ section.settings.button_2_link }}" class="lx-btn">
+            {{ section.settings.button_2_label }}
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.lx-hero {
+  position: relative;
+  min-height: var(--hero-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.lx-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.lx-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lx-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,calc(var(--overlay-opacity) / 100)),
+    rgba(0,0,0,calc(var(--overlay-opacity) / 100))
+  );
+}
+
+.lx-hero__content {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+}
+
+.lx-hero__inner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.lx-hero__inner h1 {
+  margin: 12px 0 16px;
+}
+
+.lx-hero__inner p {
+  margin-bottom: 28px;
+  font-size: 17px;
+}
+
+.lx-hero__buttons {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .lx-hero__inner {
+    padding: 0 10px;
+  }
+
+  .lx-hero__buttons {
+    flex-direction: column;
+  }
+}
+</style>
